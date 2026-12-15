@@ -1,0 +1,20 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rex Shop</title><meta name="description" content="Rex Shop - ร้านโปรแกรมเกม">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(60% 60% at 10% 0,#2b1650,transparent),radial-gradient(50% 50% at 100% 100%,#3d0f45,transparent),#0b0816;color:#f3f0ff;font-family:"Leelawadee UI",Prompt,system-ui,sans-serif;text-align:center}
+main{padding:32px}h1{font-size:40px;margin:0 0 12px;background:linear-gradient(90deg,#8b5cf6,#d946ef);-webkit-background-clip:text;background-clip:text;color:transparent}p{color:#b6add3;line-height:1.6}
+a,button{display:inline-block;margin-top:14px;padding:12px 26px;border:0;border-radius:12px;background:linear-gradient(90deg,#7c3aed,#c026d3);color:#fff;font:700 16px inherit;text-decoration:none;cursor:pointer}[hidden]{display:none}</style></head>
+<body><main><h1>Rex Shop</h1><p id="m" role="status">กำลังพาไปที่ร้าน...</p><a id="go" hidden>เข้าร้าน</a><button id="re" hidden>ลองใหม่</button>
+<noscript><p>กรุณาเปิดใช้ JavaScript</p></noscript></main>
+<script>
+const $=i=>document.getElementById(i),R="drivedokung/rexshop";
+async function find(){
+  try{const r=await fetch(`https://api.github.com/repos/${R}/contents/url.json`,{headers:{Accept:"application/vnd.github.raw+json"},cache:"no-store"});if(r.ok)return (await r.json()).url}catch(e){}
+  const r=await fetch(`https://raw.githubusercontent.com/${R}/main/url.json?t=${Date.now()}`,{cache:"no-store"});return (await r.json()).url}
+const alive=u=>new Promise(ok=>{const i=new Image(),t=setTimeout(()=>ok(false),12000);i.onload=()=>{clearTimeout(t);ok(true)};i.onerror=()=>{clearTimeout(t);ok(false)};i.src=u+"/static/topup.jpg?t="+Date.now()});
+async function go(){
+  $("re").hidden=true;$("m").textContent="กำลังพาไปที่ร้าน...";
+  try{const u=await find();if(!/^https:\/\/[a-z0-9.-]+$/.test(u))throw 0;
+    if(await alive(u)){const p=new URLSearchParams(location.search).get("p")||"/";const t=u+(/^\/[a-z]*$/.test(p)?p:"/");$("go").href=t;$("go").hidden=false;location.replace(t);return}}catch(e){}
+  $("m").textContent="ตอนนี้ร้านปิดอยู่ชั่วคราว กรุณาลองใหม่อีกครั้งในอีกสักครู่";$("re").hidden=false}
+$("re").onclick=go;go();
+</script></body></html>
